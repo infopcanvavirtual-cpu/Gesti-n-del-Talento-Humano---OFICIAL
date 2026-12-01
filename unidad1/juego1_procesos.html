@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La rueda de los procesos de la ARH - Unidad 1 - Gestión del Talento Humano</title>
+<style>
+:root{--os:#12305a;--az:#1b4585;--pr:#2459a8;--lt:#e8f0fb;--lt2:#cddcf2;--ac:#efb53f;--ac2:#fbe3a6;--bg:#f4f8fd;--tx:#22343a;--mu:#5a6b70;--ok:#2f7a4a;--okbg:#e8f5ee;--cr:#fcf1d6}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);font-family:'Segoe UI',Roboto,Arial,sans-serif;color:var(--tx)}
+.w{max-width:960px;margin:0 auto;padding:clamp(12px,3vw,24px)}
+.top{display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,var(--os),var(--az));color:#fff;border-radius:16px;padding:12px 16px;border-bottom:4px solid var(--ac)}
+.top .k{font-size:11.5px;font-weight:800;letter-spacing:1.4px;color:#f7cf6b}.top .t{font-size:clamp(16px,2.4vw,21px);font-weight:800;line-height:1.2}
+.top .sc{margin-left:auto;text-align:right;font-size:12px;color:#dce9f8;white-space:nowrap}.top .sc b{display:block;font-size:18px;color:#fff}
+.bar{height:8px;background:var(--lt2);border-radius:4px;overflow:hidden;margin:12px 0 4px}.bar>div{height:100%;width:0;background:var(--ac);transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mu);font-weight:700;margin-bottom:12px}.ronda{color:var(--az)}
+.card{background:#fff;border:2px solid var(--lt2);border-radius:16px;padding:clamp(14px,3vw,22px)}
+.ficha{display:flex;gap:12px;align-items:flex-start;background:var(--lt);border-radius:14px;padding:12px 14px}
+.ficha .ic{flex:0 0 40px;height:40px;border-radius:12px;background:var(--az);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:18px}
+.lab{font-size:11.5px;font-weight:800;letter-spacing:1.2px;color:#8a5f00;margin-bottom:4px}
+.desc{font-size:clamp(15.5px,2vw,18px);line-height:1.55;color:var(--tx)}
+.ask{color:var(--az);font-weight:800;font-size:clamp(15.5px,2vw,18px);margin:14px 0 10px}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.op{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;background:#fff;border:2px solid var(--pr);box-shadow:0 4px 0 #bccde8;border-radius:14px;padding:10px 14px;color:var(--az);font-weight:700;font-size:15.5px;line-height:1.3;transition:transform .15s,background .15s,box-shadow .15s}
+.op:hover:not([disabled]),.op:focus-visible{transform:translateY(-3px);box-shadow:0 7px 0 #bccde8}
+.op:active:not([disabled]){transform:translateY(3px);box-shadow:0 1px 0 #bccde8}
+.op.ok{background:var(--okbg)!important;border-color:var(--ok)!important;color:#14532d!important}.op.bad{background:var(--cr)!important;border-color:var(--ac)!important;color:#6b4a00!important}.op[disabled]{cursor:default}
+.two{grid-template-columns:1fr 1fr}.two .op{min-height:80px;font-size:17px}
+.rueda{position:relative;max-width:440px;height:330px;margin:0 auto}.rueda .anillo{position:absolute;left:50%;top:50%;width:230px;height:230px;transform:translate(-50%,-50%);border-radius:50%;border:14px solid var(--lt)}
+.rueda .centro{position:absolute;left:50%;top:50%;width:92px;height:92px;transform:translate(-50%,-50%);border-radius:50%;background:var(--os);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
+.rueda .op{position:absolute;transform:translate(-50%,-50%);min-height:44px;padding:8px 14px;border-radius:999px;white-space:nowrap;font-size:15px}
+.rueda .op:hover:not([disabled]),.rueda .op:focus-visible{transform:translate(-50%,-50%) translateY(-3px)}.rueda .op:active:not([disabled]){transform:translate(-50%,-50%) translateY(3px)}
+.fb{display:none;margin-top:14px;border-radius:12px;padding:12px 16px;font-size:15.5px;line-height:1.55}.fb.ok{display:block;background:var(--okbg);border-left:6px solid var(--ok)}.fb.bad{display:block;background:var(--cr);border-left:6px solid var(--ac)}
+.fb small{display:block;margin-top:6px;font-size:12px;color:var(--mu);font-weight:700;letter-spacing:.5px}
+.row{display:flex;justify-content:flex-end;margin-top:14px}
+.btn{all:unset;cursor:pointer;background:linear-gradient(180deg,#fcd77a,var(--ac));color:var(--os);font-weight:800;font-size:15px;padding:11px 22px;border-radius:999px;border:2px solid #dca132;transition:transform .15s,background .15s}
+.btn:hover,.btn:focus-visible{transform:translateY(-3px);background:var(--az);color:#fff;border-color:var(--az)}.btn[disabled]{opacity:.4;cursor:default;transform:none;background:var(--ac);color:var(--os)}
+.btn.sec{background:#fff;color:var(--az);border:2px solid var(--az);padding:9px 20px}.btn.sec:hover{background:var(--az);color:#fff}
+.ordl{display:flex;flex-direction:column;gap:8px}.ord{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--pr);box-shadow:0 3px 0 #bccde8;border-radius:12px;padding:10px 14px;font-weight:700;color:var(--az);font-size:15px;transition:transform .15s}
+.ord:hover:not([disabled]){transform:translateX(4px)}.ord .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--lt);color:var(--az);display:flex;align-items:center;justify-content:center;font-weight:800}
+.ord.sel .n{background:var(--ac);color:var(--os)}.ord .pc{margin-left:auto;font-weight:800;color:#8a5f00;display:none;font-size:13px}.ord.show .pc{display:block}
+.ord.ok{border-color:var(--ok);background:var(--okbg)}.ord.bad{border-color:var(--ac);background:var(--cr)}
+.intro,.end{text-align:center}.end .st{font-size:40px;letter-spacing:4px}.end .sc2{font-size:clamp(34px,6vw,52px);font-weight:900;color:var(--az)}
+.end p,.intro p{color:var(--mu);font-size:16px;line-height:1.6;max-width:620px;margin:8px auto}
+.pill{display:inline-block;background:var(--lt);color:var(--az);font-weight:800;font-size:12.5px;padding:5px 12px;border-radius:999px;margin:3px}
+.hide{display:none!important}
+@media(max-width:560px){.ops{grid-template-columns:1fr 1fr}.op{font-size:14px;min-height:56px}.two{grid-template-columns:1fr}.top .sc{display:none}
+.rueda{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}.rueda .anillo,.rueda .centro{display:none}.rueda .op{position:static;transform:none;white-space:normal;border-radius:14px;min-height:52px}
+.rueda .op:hover:not([disabled]),.rueda .op:focus-visible{transform:translateY(-3px)}.rueda .op:active:not([disabled]){transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="w">
+<div class="top"><div><div class="k">JUEGO 1 · TEMA 3 · PRÁCTICA</div><div class="t">La rueda de los procesos de la ARH</div></div><div class="sc">Aciertos<b id="pts">0</b></div></div>
+<div id="intro" class="card intro" style="margin-top:14px"><svg viewBox="0 0 220 160" width="200" aria-hidden="true"><circle cx="110" cy="80" r="60" fill="none" stroke="#cddcf2" stroke-width="10"/><circle cx="110.0" cy="20.0" r="13" fill="#2459a8"/><circle cx="162.0" cy="50.0" r="13" fill="#efb53f"/><circle cx="162.0" cy="110.0" r="13" fill="#ef8a6a"/><circle cx="110.0" cy="140.0" r="13" fill="#7f72d2"/><circle cx="58.0" cy="110.0" r="13" fill="#4f9a62"/><circle cx="58.0" cy="50.0" r="13" fill="#1b4585"/><circle cx="110" cy="80" r="30" fill="#12305a"/><text x="110" y="86" text-anchor="middle" font-size="16" font-weight="900" fill="#fff" font-family="Segoe UI,Arial">ARH</text></svg><p style="color:#1b4585;font-weight:800;font-size:19px;margin-top:12px">La rueda de los procesos de la ARH</p><p>Lee cada pregunta o actividad y toca el proceso de la ARH al que corresponde. Al final, clasifica las influencias que recibe la ARH.</p><div><span class="pill">Ronda 1: La pregunta de cada proceso</span><span class="pill">Ronda 2: Las actividades de cada proceso</span><span class="pill">Ronda 3: Influencias externas e internas</span></div><p style="font-size:14px">22 preguntas · No vale puntos: puedes intentarlo las veces que quieras.</p><div style="margin-top:14px"><button class="btn" id="go">▶ Empezar</button></div></div>
+<div id="play" class="hide"><div class="bar"><div id="prog"></div></div><div class="meta"><span class="ronda" id="ronda"></span><span id="cnt"></span></div>
+<div id="q"></div><div class="fb" id="fb" role="status"></div><div class="row"><button class="btn" id="next" disabled>Siguiente ›</button></div></div>
+<div id="end" class="card end hide" style="margin-top:14px"><div class="st" id="est"></div><div class="sc2" id="fin"></div><p id="msg"></p><div style="margin-top:14px"><button class="btn" id="again">↺ Jugar de nuevo</button></div></div>
+</div>
+<script>
+const D={"rondas": [{"nombre": "La pregunta de cada proceso", "tipo": "rueda", "opciones": ["Integrar", "Organizar", "Recompensar", "Desarrollar", "Retener", "Auditar"], "icono": "?", "etiqueta": "PREGUNTA QUE RESPONDE", "pregunta": "¿Qué proceso de la ARH responde a esta pregunta?", "items": [["¿Quién debe trabajar en la organización?", 0, "El proceso de <b>Integrar a las personas</b> responde a la pregunta «¿Quién debe trabajar en la organización?»."], ["¿Qué deben hacer las personas?", 1, "El proceso de <b>Organizar a las personas</b> responde a la pregunta «¿Qué deben hacer las personas?»."], ["¿Cómo recompensar a las personas?", 2, "El proceso de <b>Recompensar a las personas</b> responde a la pregunta «¿Cómo recompensar a las personas?»."], ["¿Cómo desarrollar a las personas?", 3, "El proceso de <b>Desarrollar a las personas</b> responde a la pregunta «¿Cómo desarrollar a las personas?»."], ["¿Cómo conservar a las personas en el trabajo?", 4, "El proceso de <b>Retener a las personas</b> responde a la pregunta «¿Cómo conservar a las personas en el trabajo?»."], ["¿Cómo saber lo que hacen y lo que son?", 5, "El proceso de <b>Auditar a las personas</b> responde a la pregunta «¿Cómo saber lo que hacen y lo que son?»."]]}, {"nombre": "Las actividades de cada proceso", "tipo": "rueda", "opciones": ["Integrar", "Organizar", "Recompensar", "Desarrollar", "Retener", "Auditar"], "icono": "★", "etiqueta": "ACTIVIDAD PRINCIPAL", "pregunta": "¿A qué proceso de la ARH pertenece esta actividad?", "items": [["Reclutamiento de personal", 0, "<b>Reclutamiento de personal</b> es una de las actividades principales del proceso <b>Integrar a las personas</b>."], ["Diseño de puestos", 1, "<b>Diseño de puestos</b> es una de las actividades principales del proceso <b>Organizar a las personas</b>."], ["Evaluación del desempeño", 1, "<b>Evaluación del desempeño</b> es una de las actividades principales del proceso <b>Organizar a las personas</b>."], ["Remuneración e incentivos", 2, "<b>Remuneración e incentivos</b> es una de las actividades principales del proceso <b>Recompensar a las personas</b>."], ["Formación y desarrollo", 3, "<b>Formación y desarrollo</b> es una de las actividades principales del proceso <b>Desarrollar a las personas</b>."], ["Programas de cambio y de comunicación", 3, "<b>Programas de cambio y de comunicación</b> es una de las actividades principales del proceso <b>Desarrollar a las personas</b>."], ["Higiene, seguridad y calidad de vida", 4, "<b>Higiene, seguridad y calidad de vida</b> es una de las actividades principales del proceso <b>Retener a las personas</b>."], ["Sistemas de información administrativa", 5, "<b>Sistemas de información administrativa</b> es una de las actividades principales del proceso <b>Auditar a las personas</b>."]]}, {"nombre": "Influencias externas e internas", "tipo": "dos", "opciones": ["Influencia externa (del ambiente)", "Influencia interna (de la organización)"], "icono": "↔", "etiqueta": "MODELO DE DIAGNÓSTICO DE LA ARH", "pregunta": "¿Qué tipo de influencia es?", "items": [["Leyes y reglamentos", 0, "<b>Leyes y reglamentos</b> es una influencia <b>externa</b>: viene del ambiente, fuera de la organización."], ["Sindicatos", 0, "<b>Sindicatos</b> es una influencia <b>externa</b>: viene del ambiente, fuera de la organización."], ["Condiciones económicas", 0, "<b>Condiciones económicas</b> es una influencia <b>externa</b>: viene del ambiente, fuera de la organización."], ["Condiciones sociales y culturales", 0, "<b>Condiciones sociales y culturales</b> es una influencia <b>externa</b>: viene del ambiente, fuera de la organización."], ["Misión de la organización", 1, "<b>Misión de la organización</b> es una influencia <b>interna</b>: viene de la propia organización."], ["Visión, objetivos y estrategia", 1, "<b>Visión, objetivos y estrategia</b> es una influencia <b>interna</b>: viene de la propia organización."], ["Cultura organizacional", 1, "<b>Cultura organizacional</b> es una influencia <b>interna</b>: viene de la propia organización."], ["Estilo de administración", 1, "<b>Estilo de administración</b> es una influencia <b>interna</b>: viene de la propia organización."]]}]};const U=1;
+function sh(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const $=s=>document.querySelector(s);
+let Q=[],qi=0,score=0,total=0,done=false,sel=[];
+function build(){Q=[];D.rondas.forEach((r,ri)=>{if(r.tipo==='orden')Q.push({r:ri,orden:true});else sh(r.items).forEach(it=>Q.push({r:ri,it}))});total=Q.length}
+function start(){build();qi=0;score=0;$('#pts').textContent=0;$('#intro').classList.add('hide');$('#end').classList.add('hide');$('#play').classList.remove('hide');show()}
+function hdr(){const q=Q[qi],r=D.rondas[q.r];$('#ronda').textContent='Ronda '+(q.r+1)+' de '+D.rondas.length+': '+r.nombre;$('#cnt').textContent='Pregunta '+(qi+1)+' de '+total;$('#prog').style.width=(qi/total*100)+'%'}
+function show(){done=false;hdr();const q=Q[qi],r=D.rondas[q.r];$('#fb').className='fb';$('#next').disabled=true;$('#next').textContent=qi==total-1?'Ver resultado ›':'Siguiente ›';
+ const box=$('#q');if(q.orden)return showOrden(r,box);
+ const [txt,ans,why]=q.it;let opts=r.opciones.map((o,k)=>k);
+ if(r.elegir&&r.elegir<opts.length){opts=sh(opts.filter(k=>k!==ans)).slice(0,r.elegir-1).concat([ans]);opts=sh(opts)}
+ const head=`<div class="ficha"><span class="ic">${r.icono||'?'}</span><div><div class="lab">${r.etiqueta||'LEE CON ATENCIÓN'}</div><div class="desc">${txt}</div></div></div>`;
+ let ops='';
+ if(r.tipo==='rueda'){ops=`<div class="rueda"><div class="anillo"></div><div class="centro">ARH</div>${r.opciones.map((o,k)=>{const a=(-90+60*k)*Math.PI/180;return `<button class="op" data-k="${k}" style="left:${50+38*Math.cos(a)}%;top:${50+42*Math.sin(a)}%">${o}</button>`}).join('')}</div>`}
+ else ops=`<div class="ops ${r.tipo==='dos'?'two':''}">${opts.map(k=>`<button class="op" data-k="${k}">${r.opciones[k]}</button>`).join('')}</div>`;
+ box.innerHTML=`<div class="card">${head}<div class="ask">${r.pregunta}</div>${ops}</div>`;
+ box.querySelectorAll('.op').forEach(b=>b.onclick=()=>pick(+b.dataset.k,b,ans,why,r))}
+function pick(k,b,ans,why,r){if(done)return;done=true;const bs=[...document.querySelectorAll('#q .op')];bs.forEach(x=>x.disabled=true);const ok=k===ans;if(ok)score++;
+ bs.find(x=>+x.dataset.k===ans).classList.add('ok');if(!ok)b.classList.add('bad');
+ const fb=$('#fb');fb.className='fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<b>✔ ¡Correcto!</b> ':'<b>✖ No es correcto.</b> La respuesta es <b>'+r.opciones[ans]+'</b>. ')+why+'<small>📄 DOCUMENTO DE LA UNIDAD '+U+'</small>';
+ $('#pts').textContent=score;$('#next').disabled=false;$('#next').focus()}
+function showOrden(r,box){sel=[];const items=sh(r.items.map((it,k)=>k));
+ box.innerHTML=`<div class="card"><div class="desc">${r.pregunta}</div><div class="ask" style="font-size:14px;color:#5a6b70">${r.pista} Si te equivocas, toca <b>Reiniciar</b>.</div><div class="ordl">${items.map(k=>`<button class="ord" data-k="${k}"><span class="n"></span><span>${r.items[k][0]}</span><span class="pc">${r.items[k][1]}</span></button>`).join('')}</div><div class="row" style="justify-content:space-between"><button class="btn sec" id="rst">↺ Reiniciar</button><button class="btn" id="chk" disabled>Comprobar</button></div></div>`;
+ box.querySelectorAll('.ord').forEach(b=>b.onclick=()=>{if(done||b.classList.contains('sel'))return;sel.push(+b.dataset.k);b.classList.add('sel');b.querySelector('.n').textContent=sel.length;$('#chk').disabled=sel.length<r.items.length});
+ $('#rst').onclick=()=>{if(done)return;showOrden(r,box)};
+ $('#chk').onclick=()=>{if(done)return;done=true;let ok=true;box.querySelectorAll('.ord').forEach(b=>{const k=+b.dataset.k;const pos=sel.indexOf(k);b.disabled=true;b.classList.add('show',pos===k?'ok':'bad');if(pos!==k)ok=false});
+  if(ok)score++;$('#chk').disabled=true;$('#rst').disabled=true;const fb=$('#fb');fb.className='fb '+(ok?'ok':'bad');
+  fb.innerHTML=(ok?'<b>✔ ¡Perfecto!</b> ':'<b>✖ El orden no es correcto.</b> ')+r.porque+'<small>📄 DOCUMENTO DE LA UNIDAD '+U+'</small>';
+  $('#pts').textContent=score;$('#next').disabled=false}}
+$('#next').onclick=()=>{if(qi<total-1){qi++;show();window.scrollTo(0,0)}else fin()};
+function fin(){$('#prog').style.width='100%';$('#play').classList.add('hide');$('#end').classList.remove('hide');const p=score/total;const st=Math.max(1,Math.round(p*5));
+ $('#est').innerHTML='<span style="color:#efb53f">'+'★'.repeat(st)+'</span><span style="color:#cddcf2">'+'★'.repeat(5-st)+'</span>';
+ $('#fin').textContent=score+' / '+total;
+ $('#msg').innerHTML=p==1?'¡Excelente! Dominas este tema. Ya estás listo para la actividad de la unidad.':p>=.7?'¡Muy bien! Repasa las preguntas que fallaste y vuelve a intentarlo.':'Sigue practicando: revisa otra vez el contenido de la unidad y vuelve a intentarlo.';window.scrollTo(0,0)}
+$('#go').onclick=start;$('#again').onclick=start;
+</script></body></html>
