@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La calculadora del salario - Unidad 5 - Gestión del Talento Humano</title>
+<style>
+:root{--os:#12305a;--az:#1b4585;--pr:#2459a8;--lt:#e8f0fb;--lt2:#cddcf2;--ac:#efb53f;--ac2:#fbe3a6;--bg:#f4f8fd;--tx:#22343a;--mu:#5a6b70;--ok:#2f7a4a;--okbg:#e8f5ee;--cr:#fcf1d6;--co:#ef8a6a}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);font-family:'Segoe UI',Roboto,Arial,sans-serif;color:var(--tx);-webkit-tap-highlight-color:transparent}
+.w{max-width:980px;margin:0 auto;padding:clamp(10px,2.6vw,22px)}
+.top{display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,var(--os),var(--az));color:#fff;border-radius:16px;padding:10px 14px;border-bottom:4px solid var(--ac)}
+.top .k{font-size:11px;font-weight:800;letter-spacing:1.4px;color:#f7cf6b}.top .t{font-size:clamp(15px,2.3vw,20px);font-weight:800;line-height:1.2}
+.hud{margin-left:auto;display:flex;gap:8px;align-items:center}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 10px;font-weight:800;font-size:13px;white-space:nowrap}
+.chip.racha.on{background:var(--ac);color:var(--os);animation:pop .4s}
+.bar{height:8px;background:var(--lt2);border-radius:4px;overflow:hidden;margin:10px 0 4px}.bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--ac),#f7cf6b);transition:width .4s}
+.meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mu);font-weight:700;margin-bottom:10px}.meta b{color:var(--az)}
+.card{background:#fff;border:2px solid var(--lt2);border-radius:18px;padding:clamp(14px,3vw,22px)}
+.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#fcd77a,var(--ac));color:var(--os);font-weight:800;font-size:15px;padding:11px 22px;border-radius:999px;border:2px solid #dca132;box-shadow:0 4px 0 #c98f2c;transition:transform .12s,box-shadow .12s}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c98f2c}.btn[disabled]{opacity:.45;cursor:default;transform:none}
+.btn.sec{background:#fff;color:var(--az);border-color:var(--az);box-shadow:0 4px 0 #bccde8}
+.row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.pista{all:unset;cursor:pointer;color:var(--az);font-weight:800;font-size:14px;padding:8px 12px;border-radius:999px;background:var(--lt)}
+.pista[disabled]{opacity:.5;cursor:default}
+.ptxt{display:none;margin-top:10px;background:var(--cr);border-left:5px solid var(--ac);border-radius:10px;padding:10px 12px;font-size:14.5px;line-height:1.5}
+.fb{display:none;margin-top:12px;border-radius:12px;padding:12px 16px;font-size:15.5px;line-height:1.55;animation:sube .35s}.fb.ok{display:block;background:var(--okbg);border-left:6px solid var(--ok)}.fb.bad{display:block;background:var(--cr);border-left:6px solid var(--ac)}
+.fb small{display:block;margin-top:6px;font-size:12px;color:var(--mu);font-weight:700;letter-spacing:.5px}
+.ins{display:flex;gap:10px;align-items:center;background:var(--cr);border:2px solid var(--ac);border-radius:12px;padding:8px 12px;font-size:14.5px;margin-bottom:12px}.ins .ic{flex:0 0 32px;height:32px;border-radius:50%;background:var(--ac);display:flex;align-items:center;justify-content:center;font-size:17px;animation:mano 1.2s ease-in-out infinite}
+/* clasificar */
+.item{position:relative;margin:4px auto 16px;max-width:620px;background:linear-gradient(135deg,#fff,var(--lt));border:3px solid var(--pr);border-radius:16px;padding:16px 18px;font-size:clamp(16px,2.1vw,19px);font-weight:700;color:var(--az);text-align:center;box-shadow:0 6px 0 #bccde8;cursor:grab;touch-action:none;user-select:none;transition:transform .25s,opacity .25s}
+.item .lab{display:block;font-size:11.5px;letter-spacing:1.2px;color:#8a5f00;margin-bottom:6px}
+.item.drag{cursor:grabbing;box-shadow:0 14px 26px rgba(18,48,90,.25);transition:none;z-index:5}
+.item.vuela{transform:scale(.4) translateY(80px);opacity:0}.item.mal{animation:tiembla .4s}
+.cubos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.cubo{all:unset;box-sizing:border-box;cursor:pointer;min-height:92px;border:3px dashed var(--lt2);border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;color:var(--az);font-weight:800;font-size:15px;line-height:1.25;transition:transform .15s,background .15s,border-color .15s}
+.cubo .e{font-size:26px}.cubo .n{font-size:12px;color:var(--mu);font-weight:700}
+.cubo:hover,.cubo.sobre{border-color:var(--ac);background:var(--cr);transform:translateY(-3px)}.cubo.ok{border-style:solid;border-color:var(--ok);background:var(--okbg);animation:pop .4s}.cubo.bad{border-style:solid;border-color:var(--ac);background:var(--cr);animation:tiembla .4s}
+/* memorama */
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mc{all:unset;cursor:pointer;perspective:800px;min-height:118px;display:block}
+.mc .in{display:block;position:relative;width:100%;height:100%;min-height:118px;transition:transform .45s;transform-style:preserve-3d}
+.mc.vol .in,.mc.hecha .in{transform:rotateY(180deg)}
+.mc .f,.mc .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font-size:13.5px;line-height:1.3}
+.mc .f{background:linear-gradient(135deg,var(--pr),var(--os));color:#fff;font-size:30px;font-weight:900;border:3px solid #fff;box-shadow:0 4px 0 #bccde8}
+.mc .b{transform:rotateY(180deg);background:#fff;border:3px solid var(--lt2);color:var(--tx)}
+.mc .b.t{font-weight:900;color:var(--az);font-size:15px;background:var(--lt)}
+.mc.hecha .b{border-color:var(--ok);background:var(--okbg)}.mc.error .b{border-color:var(--ac);background:var(--cr)}
+/* calcular */
+.caso{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:10px 0}
+.dato{background:var(--lt);border-radius:12px;padding:10px 12px}.dato b{display:block;font-size:22px;color:var(--az)}.dato span{font-size:13px;color:var(--mu);font-weight:700}
+.form{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:#fff;border:2px solid var(--lt2);border-radius:14px;padding:12px;font-weight:700;color:var(--az);font-size:14.5px;text-align:center}
+.frac{display:inline-flex;flex-direction:column;align-items:center}.frac span:first-child{border-bottom:3px solid var(--az);padding:0 6px 4px}.frac span:last-child{padding:4px 6px 0}
+.pasos{margin-top:10px;display:flex;flex-direction:column;gap:6px}.paso{opacity:0;transform:translateY(8px);animation:sube .4s forwards;background:#fff;border:2px solid var(--lt2);border-radius:12px;padding:8px 12px;font-size:15px}
+.paso b{color:var(--az)}
+/* opciones */
+.ficha{display:flex;gap:12px;align-items:flex-start;background:var(--lt);border-radius:14px;padding:12px 14px}.ficha .ic{flex:0 0 40px;height:40px;border-radius:12px;background:var(--az);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:19px}
+.ask{color:var(--az);font-weight:800;font-size:clamp(15.5px,2vw,18px);margin:14px 0 10px}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.op{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;background:#fff;border:2px solid var(--pr);box-shadow:0 4px 0 #bccde8;border-radius:14px;padding:10px 14px;color:var(--az);font-weight:700;font-size:15.5px;line-height:1.3;transition:transform .12s,box-shadow .12s}
+.op:hover:not([disabled]){transform:translateY(-2px)}.op:active:not([disabled]){transform:translateY(3px);box-shadow:0 1px 0 #bccde8}
+.op.ok{background:var(--okbg)!important;border-color:var(--ok)!important;color:#14532d!important;animation:pop .4s}.op.bad{background:var(--cr)!important;border-color:var(--ac)!important;color:#6b4a00!important;animation:tiembla .4s}.op[disabled]{cursor:default}
+/* ordenar */
+.ordl{display:flex;flex-direction:column;gap:8px}
+.ord{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--pr);box-shadow:0 3px 0 #bccde8;border-radius:12px;padding:8px 10px;font-weight:700;color:var(--az);font-size:15px;line-height:1.35;transition:transform .2s}
+.ord .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--ac);color:var(--os);display:flex;align-items:center;justify-content:center;font-weight:900}
+.ord .tx{flex:1 1 auto;min-width:0}.ord .fl{display:flex;flex-direction:column;gap:4px}
+.ord .fl button{all:unset;cursor:pointer;width:34px;height:26px;border-radius:8px;background:var(--lt);color:var(--az);font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}
+.ord .fl button:active{background:var(--ac)}.ord .fl button[disabled]{opacity:.3;cursor:default}
+.ord.ok{border-color:var(--ok);background:var(--okbg)}.ord.bad{border-color:var(--ac);background:var(--cr)}
+/* intro, ronda, final */
+.centro{text-align:center}.centro p{color:var(--mu);font-size:16px;line-height:1.6;max-width:640px;margin:8px auto}
+.pill{display:inline-block;background:var(--lt);color:var(--az);font-weight:800;font-size:12.5px;padding:5px 12px;border-radius:999px;margin:3px}
+.rcard{text-align:center;animation:sube .4s}.rcard .big{font-size:46px}.rcard h2{color:var(--az);margin:6px 0}
+.medalla{font-size:74px;line-height:1;animation:pop .6s}.pts{font-size:clamp(34px,6vw,50px);font-weight:900;color:var(--az)}
+.rep{text-align:left;max-width:560px;margin:10px auto;background:var(--lt);border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.6}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}.conf i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:cae 2.6s linear forwards}
+.toast{position:fixed;left:50%;top:14px;max-width:90vw;text-align:center;transform:translateX(-50%);background:var(--os);color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px;z-index:60;animation:toast 1.4s forwards;pointer-events:none}
+.hide{display:none!important}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes tiembla{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes sube{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mano{0%,100%{transform:translate(0,0)}50%{transform:translate(-3px,-3px)}}
+@keyframes cae{to{transform:translateY(110vh) rotate(720deg)}}
+@keyframes toast{0%{opacity:0;top:0}15%,80%{opacity:1;top:14px}100%{opacity:0;top:6px}}
+@media(max-width:600px){.mem{grid-template-columns:repeat(3,1fr)}.mc,.mc .in{min-height:104px}.mc .b{font-size:12px}.hud .chip.pt{display:none}.top .t{font-size:15px}.cubos{grid-template-columns:1fr 1fr}.cubo{min-height:80px;font-size:14px}.ops{grid-template-columns:1fr 1fr}.op{font-size:14px}}
+@media(max-width:340px){.mem{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="w">
+<div class="top"><div><div class="k">JUEGO 2 · TEMAS 4 Y 5 · PRÁCTICA</div><div class="t">La calculadora del salario</div></div><div class="hud"><span class="chip racha" id="racha">🔥 0</span><span class="chip pt">⭐ <b id="pts">0</b></span></div></div>
+<div id="intro" class="card centro" style="margin-top:12px"><svg viewBox="0 0 220 160" width="200" aria-hidden="true"><circle cx="110" cy="86" r="66" fill="#e8f0fb"/><g transform="translate(10,10) scale(.75)"><circle cx="110" cy="110" r="86" fill="#e8f0fb"/><ellipse cx="80" cy="150" rx="22" ry="8" fill="#efb53f" stroke="#8a5f00" stroke-width="2"/><ellipse cx="80" cy="141" rx="22" ry="8" fill="#efb53f" stroke="#8a5f00" stroke-width="2"/><ellipse cx="80" cy="132" rx="22" ry="8" fill="#efb53f" stroke="#8a5f00" stroke-width="2"/><ellipse cx="80" cy="123" rx="22" ry="8" fill="#efb53f" stroke="#8a5f00" stroke-width="2"/><ellipse cx="80" cy="114" rx="22" ry="8" fill="#efb53f" stroke="#8a5f00" stroke-width="2"/><ellipse cx="130" cy="150" rx="22" ry="8" fill="#efb53f" stroke="#8a5f00" stroke-width="2"/><ellipse cx="130" cy="141" rx="22" ry="8" fill="#efb53f" stroke="#8a5f00" stroke-width="2"/><ellipse cx="130" cy="132" rx="22" ry="8" fill="#efb53f" stroke="#8a5f00" stroke-width="2"/><g transform="translate(116,52) rotate(-8)"><rect width="70" height="38" rx="5" fill="#4f9a62"/><circle cx="35" cy="19" r="10" fill="#fff" opacity=".9"/><text x="35" y="24" text-anchor="middle" font-size="13" font-weight="900" fill="#4f9a62" font-family="Segoe UI,Arial">L</text></g></g><g transform="translate(170,56) scale(0.9)"><path d="M-25 74 Q-27 39 0 38 Q27 39 25 74 Z" fill="#fbe3a6"/><rect x="-5.5" y="22" width="11" height="17" rx="4" fill="#8d5b3d"/><path d="M-8 38 L0 47 L8 38 Z" fill="#fff" opacity=".85"/><circle cx="-16" cy="12" r="4" fill="#8d5b3d"/><circle cx="16" cy="12" r="4" fill="#8d5b3d"/><ellipse cx="0" cy="10" rx="15.5" ry="16.5" fill="#8d5b3d"/><path d="M-18 12 Q-22 -6 -8 -11 Q4 -16 14 -9 Q22 -4 18 12 Q16 2 8 2 Q0 4 -8 1 Q-14 3 -18 12 Z" fill="#1b1411"/><ellipse cx="-5.5" cy="12" rx="1.8" ry="2.2" fill="#2a1d17"/><ellipse cx="5.5" cy="12" rx="1.8" ry="2.2" fill="#2a1d17"/><circle cx="-9" cy="18" r="2.6" fill="#f2a69b" opacity=".35"/><circle cx="9" cy="18" r="2.6" fill="#f2a69b" opacity=".35"/><path d="M-4.5 19 Q0 23 4.5 19" stroke="#2a1d17" stroke-width="1.6" fill="none" stroke-linecap="round"/></g></svg><h2 style="color:#1b4585;margin:10px 0 4px">La calculadora del salario</h2><p>Administra los salarios de una empresa: reconoce las recompensas, los tipos de salario y usa el método de puntos para pagar con justicia.</p><div><span class="pill">🎁 Los tipos de recompensa</span><span class="pill">🃏 Memorama del salario</span><span class="pill">🏢 ¿Factor interno o externo?</span><span class="pill">⚖️ Evaluar y clasificar puestos</span><span class="pill">🧮 La calculadora de puntos</span><span class="pill">🔁 ¿Equilibrio interno o externo?</span></div>
+<p style="font-size:14px">6 rondas · 29 retos · Gana puntos 🌟, haz rachas 🔥 y usa pistas 💡 si las necesitas.<br>No vale nota: puedes jugar las veces que quieras.</p><div style="margin-top:12px"><button class="btn" id="go">▶ Empezar a jugar</button></div></div>
+<div id="juego" class="hide"><div class="bar"><div id="prog"></div></div><div class="meta" id="meta"></div><div id="zona"></div></div>
+<div id="fin" class="hide" style="margin-top:12px"></div>
+</div>
+<script>
+const D={"u": 5, "rondas": [{"tipo": "clasificar", "nombre": "Los tipos de recompensa", "emoji": "🎁", "etiqueta": "RECOMPENSA", "como": "Clasifica cada recompensa según su tipo.", "grupos": [["💵", "Financiera directa"], ["🗓️", "Financiera indirecta"], ["🌟", "No financiera"]], "items": [["Salario, premios, bonos y comisiones.", 0, "Son <b>financieras directas</b>.", ""], ["Descanso semanal pagado y días feriados.", 1, "Son <b>financieras indirectas</b>.", ""], ["Reconocimiento y oportunidades de desarrollo.", 2, "Son <b>no financieras</b>.", ""], ["Aguinaldo y horas extra.", 1, "Son <b>financieras indirectas</b>.", ""], ["Libertad y autonomía.", 2, "Son <b>no financieras</b>.", ""], ["Pagos adicionales por turno nocturno.", 1, "Son <b>financieras indirectas</b>.", ""]]}, {"tipo": "memorama", "nombre": "Memorama del salario", "emoji": "🃏", "como": "Une cada tipo de salario con su significado.", "pares": [["Salario nominal", "La cantidad que establece el contrato.", "El <b>salario nominal</b> pierde poder de compra con la inflación."], ["Salario real", "Lo que realmente se puede comprar: el poder adquisitivo.", "El <b>salario real</b> es el poder adquisitivo."], ["Salario mínimo", "La remuneración más baja que permite la ley.", "El <b>salario mínimo</b> lo fija la ley."], ["Por unidad de tiempo", "Por hora, semana, quincena o mes.", "Se paga <b>por unidad de tiempo</b>."], ["Por resultados", "Según las piezas u obras producidas.", "Se paga <b>por resultados</b>, con comisiones y premios."], ["Por tarea", "Jornada más lo que se produce.", "El salario <b>por tarea</b> combina los dos anteriores."]]}, {"tipo": "clasificar", "nombre": "¿Factor interno o externo?", "emoji": "🏢", "etiqueta": "FACTOR", "como": "¿De qué depende el salario? Clasifica cada factor.", "grupos": [["🏢", "Factor interno"], ["🌎", "Factor externo"]], "items": [["Política salarial de la organización.", 0, "Es un factor <b>interno</b>.", ""], ["Inflación y costo de vida.", 1, "Es un factor <b>externo</b>.", ""], ["Capacidad financiera de la empresa.", 0, "Es un factor <b>interno</b>.", ""], ["Sindicatos y negociaciones colectivas.", 1, "Es un factor <b>externo</b>.", ""], ["Legislación laboral.", 1, "Es un factor <b>externo</b>.", ""], ["Tipo de puestos y tecnología.", 0, "Es un factor <b>interno</b>.", ""]]}, {"tipo": "opciones", "nombre": "Evaluar y clasificar puestos", "emoji": "⚖️", "icono": "⚖️", "etiqueta": "MÉTODO", "como": "Descubre qué método de evaluación de puestos se describe.", "pregunta": "¿Qué método es?", "opciones": ["Escalafón simple", "Categorías predeterminadas", "Comparación de factores", "Evaluación por puntos"], "items": [["Ordena los puestos de mayor a menor según un criterio. Es rudimentario y superficial.", 0, "Es el <b>escalafón simple</b>.", ""], ["Divide los puestos en no calificados, calificados y especializados.", 1, "Son las <b>categorías predeterminadas</b>.", ""], ["Lo creó Eugene Benge y usa cinco factores.", 2, "Es la <b>comparación de factores</b>.", ""], ["Lo creó Merrill Lott y es el más utilizado en el mundo.", 3, "Es la <b>evaluación por puntos</b>.", ""]]}, {"tipo": "calcular", "nombre": "La calculadora de puntos", "emoji": "🧮", "como": "Usa la escala de puntos y la tabla de salarios del documento.", "items": [{"caso": "Ejercicio de práctica con la escala del documento: un puesto requiere instrucción grado C, experiencia anterior grado B e iniciativa grado B.", "datos": [["45", "instrucción, grado C"], ["50", "experiencia, grado B"], ["30", "iniciativa, grado B"]], "formula": "Puntos de requisitos mentales = instrucción + experiencia + iniciativa", "pregunta": "¿Cuántos puntos suma?", "opciones": ["125", "105", "135", "95"], "correcta": "125", "pista": "Suma 45 + 50 + 30.", "pasos": ["45 + 50 = 95.", "95 + 30 = <b>125 puntos</b>."], "porque": "En el método de puntos, la suma de los puntos de todos los factores da el valor del puesto."}, {"caso": "Según el ejemplo del documento, el oficinista tiene 358 puntos y gana L 22,000.00; el supervisor tiene 566 puntos y gana L 35,600.00.", "datos": [["L 35,600.00", "salario del supervisor"], ["L 22,000.00", "salario del oficinista"]], "formula": "Diferencia = salario del supervisor − salario del oficinista", "pregunta": "¿Cuánto más gana el supervisor?", "opciones": ["L 13,600.00", "L 12,600.00", "L 14,600.00", "L 57,600.00"], "correcta": "L 13,600.00", "pista": "Resta L 35,600.00 − L 22,000.00.", "pasos": ["35,600 − 22,000 = 13,600.", "El supervisor gana <b>L 13,600.00</b> más."], "porque": "Más puntos significan un puesto de mayor valor relativo y un salario más alto."}, {"caso": "En el mismo ejemplo, el auxiliar tiene 181 puntos y el oficinista 358 puntos.", "datos": [["358", "puntos del oficinista"], ["181", "puntos del auxiliar"]], "formula": "Diferencia de puntos = puntos del oficinista − puntos del auxiliar", "pregunta": "¿Cuántos puntos más tiene el oficinista?", "opciones": ["177", "187", "167", "539"], "correcta": "177", "pista": "Resta 358 − 181.", "pasos": ["358 − 181 = <b>177 puntos</b>."], "porque": "Con los puntos y los salarios se traza la curva salarial, que permite corregir los salarios fuera de la línea."}]}, {"tipo": "clasificar", "nombre": "¿Equilibrio interno o externo?", "emoji": "🔁", "etiqueta": "TARJETA", "como": "Decide qué equilibrio de la administración de salarios se busca.", "grupos": [["🏠", "Equilibrio interno"], ["🌐", "Equilibrio externo"]], "items": [["Coherencia de los salarios dentro de la organización.", 0, "Es el equilibrio <b>interno</b>.", ""], ["Coherencia con los salarios del mercado.", 1, "Es el equilibrio <b>externo</b>.", ""], ["Se logra con la evaluación y clasificación de puestos.", 0, "Es el equilibrio <b>interno</b>.", ""], ["Se logra con la investigación de salarios.", 1, "Es el equilibrio <b>externo</b>.", ""]]}]};
+
+const $=s=>document.querySelector(s);
+function sh(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let R=0,pts=0,racha=0,mejor=0,aciertos=0,total=0,fallos={},usadas=0;
+const PIE='<small>📄 DOCUMENTO DE LA UNIDAD '+D.u+'</small>';
+function hud(){$('#pts').textContent=pts;const r=$('#racha');r.textContent='🔥 '+racha;r.classList.toggle('on',racha>=3);
+ const done=D.rondas.slice(0,R).reduce((s,r)=>s+cuenta(r),0);$('#prog').style.width=Math.min(100,(done/total)*100)+'%'}
+function cuenta(r){return r.tipo==='ordenar'?1:(r.tipo==='memorama'?r.pares.length:r.items.length)}
+function bien(){aciertos++;racha++;mejor=Math.max(mejor,racha);const b=100+Math.min(racha-1,5)*20;pts+=b;if(racha===3||racha===5||racha===8)toast('🔥 ¡Racha de '+racha+'! +'+(b-100)+' de bonificación');hud();return b}
+function mal(){racha=0;fallos[D.rondas[R].nombre]=(fallos[D.rondas[R].nombre]||0)+1;hud()}
+function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1500)}
+function inicio(){total=D.rondas.reduce((s,r)=>s+cuenta(r),0);R=0;pts=0;racha=0;mejor=0;aciertos=0;fallos={};usadas=0;hud();$('#intro').classList.add('hide');$('#fin').classList.add('hide');$('#juego').classList.remove('hide');portada()}
+function portada(){const r=D.rondas[R];$('#meta').innerHTML='<b>Ronda '+(R+1)+' de '+D.rondas.length+'</b><span>'+r.nombre+'</span>';
+ $('#zona').innerHTML=`<div class="card rcard"><div class="big">${r.emoji||'🎯'}</div><div class="pill">RONDA ${R+1} DE ${D.rondas.length}</div><h2>${r.nombre}</h2><p style="color:#5a6b70;max-width:560px;margin:6px auto 14px;line-height:1.55">${r.como}</p><button class="btn" id="vamos">¡Vamos! ›</button></div>`;
+ $('#vamos').onclick=()=>({clasificar,memorama,calcular,ordenar,opciones})[r.tipo](r);$('#vamos').focus()}
+function sigRonda(){R++;hud();if(R<D.rondas.length)portada();else fin()}
+function pistaBtn(txt){return txt?`<button class="pista" id="pb">💡 Pista (−30 pts)</button><div class="ptxt" id="pt">${txt}</div>`:'<span></span>'}
+function ligarPista(){const b=$('#pb');if(!b)return;b.onclick=()=>{if(b.disabled)return;b.disabled=true;pts=Math.max(0,pts-30);usadas++;hud();$('#pt').style.display='block'}}
+/* ---------- CLASIFICAR ---------- */
+function clasificar(r){const it=sh(r.items);let i=0;
+ function uno(){const [txt,ans,why,pista]=it[i];
+  $('#zona').innerHTML=`<div class="card"><div class="ins"><span class="ic">👆</span><span><b>ARRASTRA</b> la tarjeta a su grupo o <b>TOCA</b> el grupo correcto.</span></div>
+  <div class="item" id="it"><span class="lab">${r.etiqueta||'TARJETA'} ${i+1} DE ${it.length}</span>${txt}</div>
+  <div class="cubos">${r.grupos.map((g,k)=>`<button class="cubo" data-k="${k}"><span class="e">${g[0]}</span>${g[1]}</button>`).join('')}</div>
+  <div class="fb" id="fb" role="status"></div><div class="row">${pistaBtn(pista)}<button class="btn" id="sig" disabled>Siguiente ›</button></div></div>`;
+  ligarPista();let listo=false;const cubos=[...document.querySelectorAll('.cubo')];
+  function elegir(k){if(listo)return;listo=true;const ok=k===ans;const c=cubos[k];
+   if(ok){const b=bien();c.classList.add('ok');$('#it').classList.add('vuela');$('#fb').className='fb ok';$('#fb').innerHTML='<b>✔ ¡Correcto! +'+b+'</b> '+why+PIE}
+   else{mal();c.classList.add('bad');cubos[ans].classList.add('ok');$('#it').classList.add('mal');$('#fb').className='fb bad';$('#fb').innerHTML='<b>✖ No es correcto.</b> Va en <b>'+r.grupos[ans][1]+'</b>. '+why+PIE}
+   cubos.forEach(x=>x.disabled=true);const s=$('#sig');s.disabled=false;s.focus();s.onclick=()=>{i++;if(i<it.length)uno();else sigRonda()}}
+  cubos.forEach(c=>c.onclick=()=>elegir(+c.dataset.k));
+  // arrastre
+  const el=$('#it');let sx=0,sy=0,arr=false;
+  el.addEventListener('pointerdown',e=>{if(listo)return;arr=true;sx=e.clientX;sy=e.clientY;el.setPointerCapture(e.pointerId);el.classList.add('drag')});
+  el.addEventListener('pointermove',e=>{if(!arr)return;el.style.transform=`translate(${e.clientX-sx}px,${e.clientY-sy}px) rotate(${(e.clientX-sx)/40}deg)`;
+   cubos.forEach(c=>{const q=c.getBoundingClientRect();c.classList.toggle('sobre',e.clientX>q.left&&e.clientX<q.right&&e.clientY>q.top&&e.clientY<q.bottom)})});
+  el.addEventListener('pointerup',e=>{if(!arr)return;arr=false;el.classList.remove('drag');const s=cubos.find(c=>c.classList.contains('sobre'));cubos.forEach(c=>c.classList.remove('sobre'));
+   el.style.transform='';if(s)elegir(+s.dataset.k)});
+ }uno()}
+/* ---------- MEMORAMA ---------- */
+function memorama(r){const cartas=sh(r.pares.flatMap((p,k)=>[{k,t:p[0],c:'t'},{k,t:p[1],c:'d'}]));let ab=[],hechas=0,bloq=false,err=0;
+ $('#zona').innerHTML=`<div class="card"><div class="ins"><span class="ic">👆</span><span><b>VOLTEA</b> dos cartas: une cada <b>concepto</b> con su <b>definición</b>.</span></div>
+ <div class="mem">${cartas.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="Carta ${i+1}"><span class="in"><span class="f">?</span><span class="b ${c.c}">${c.t}</span></span></button>`).join('')}</div>
+ <div class="fb" id="fb" role="status"></div><div class="row"><span id="mm" style="color:#5a6b70;font-weight:700;font-size:14px">Parejas: 0 de ${r.pares.length}</span><button class="btn" id="sig" disabled>Siguiente ›</button></div></div>`;
+ const bs=[...document.querySelectorAll('.mc')];
+ bs.forEach(b=>b.onclick=()=>{if(bloq||b.classList.contains('vol')||b.classList.contains('hecha'))return;b.classList.add('vol');ab.push(b);
+  if(ab.length===2){bloq=true;const [a,c]=ab;const ca=cartas[+a.dataset.i],cc=cartas[+c.dataset.i];
+   if(ca.k===cc.k&&ca.c!==cc.c){setTimeout(()=>{a.classList.add('hecha');c.classList.add('hecha');hechas++;const p=bien();$('#mm').textContent='Parejas: '+hechas+' de '+r.pares.length;
+     $('#fb').className='fb ok';$('#fb').innerHTML='<b>✔ ¡Pareja! +'+p+'</b> '+r.pares[ca.k][2]+PIE;ab=[];bloq=false;if(hechas===r.pares.length){const s=$('#sig');s.disabled=false;s.focus();s.onclick=sigRonda}},350)}
+   else{err++;if(err%2===0)mal();else{racha=0;hud()}a.classList.add('error');c.classList.add('error');setTimeout(()=>{a.classList.remove('vol','error');c.classList.remove('vol','error');ab=[];bloq=false},1000)}}})}
+/* ---------- CALCULAR ---------- */
+function calcular(r){const it=r.items;let i=0;
+ function uno(){const c=it[i];const ops=sh(c.opciones);
+  $('#zona').innerHTML=`<div class="card"><div class="ficha"><span class="ic">🧮</span><div><div style="font-size:11.5px;font-weight:800;letter-spacing:1.2px;color:#8a5f00">CASO ${i+1} DE ${it.length}</div><div style="font-size:16px;line-height:1.55">${c.caso}</div></div></div>
+  <div class="caso">${c.datos.map(d=>`<div class="dato"><b>${d[0]}</b><span>${d[1]}</span></div>`).join('')}</div>
+  <div class="form">${c.formula}</div><div class="ask">${c.pregunta}</div>
+  <div class="ops">${ops.map(o=>`<button class="op" data-v="${o}">${o}</button>`).join('')}</div>
+  <div class="pasos" id="ps"></div><div class="fb" id="fb" role="status"></div><div class="row">${pistaBtn(c.pista)}<button class="btn" id="sig" disabled>Siguiente ›</button></div></div>`;
+  ligarPista();const bs=[...document.querySelectorAll('.op')];
+  bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.disabled=true);const ok=b.dataset.v===c.correcta;
+   bs.find(x=>x.dataset.v===c.correcta).classList.add('ok');if(!ok)b.classList.add('bad');
+   $('#ps').innerHTML=c.pasos.map((p,k)=>`<div class="paso" style="animation-delay:${k*0.35}s"><b>Paso ${k+1}.</b> ${p}</div>`).join('');
+   if(ok){const p=bien();$('#fb').className='fb ok';$('#fb').innerHTML='<b>✔ ¡Correcto! +'+p+'</b> '+c.porque+PIE}else{mal();$('#fb').className='fb bad';$('#fb').innerHTML='<b>✖ No es correcto.</b> La respuesta es <b>'+c.correcta+'</b>. Mira la solución paso a paso. '+c.porque+PIE}
+   const s=$('#sig');s.disabled=false;s.onclick=()=>{i++;if(i<it.length)uno();else sigRonda()}})}
+ uno()}
+/* ---------- ORDENAR ---------- */
+function ordenar(r){let orden=sh(r.items.map((x,k)=>k));if(orden.every((v,k)=>v===k))orden.reverse();
+ function pinta(listo){$('#lista').innerHTML=orden.map((k,p)=>`<div class="ord" data-k="${k}"><span class="n">${p+1}</span><span class="tx">${r.items[k]}</span><span class="fl"><button data-p="${p}" data-d="-1" ${p===0||listo?'disabled':''} aria-label="Subir">▲</button><button data-p="${p}" data-d="1" ${p===orden.length-1||listo?'disabled':''} aria-label="Bajar">▼</button></span></div>`).join('');
+  document.querySelectorAll('.ord .fl button').forEach(b=>b.onclick=()=>{const p=+b.dataset.p,d=+b.dataset.d;[orden[p],orden[p+d]]=[orden[p+d],orden[p]];pinta(false)})}
+ $('#zona').innerHTML=`<div class="card"><div class="ins"><span class="ic">👆</span><span><b>MUEVE</b> cada paso con las flechas ▲ ▼ hasta dejarlos en orden. Luego toca <b>Comprobar</b>.</span></div>
+ <div style="font-weight:800;color:#1b4585;margin-bottom:10px">${r.pregunta}</div><div class="ordl" id="lista"></div><div class="fb" id="fb" role="status"></div>
+ <div class="row">${pistaBtn(r.pista)}<span style="display:flex;gap:8px"><button class="btn" id="chk">Comprobar</button><button class="btn hide" id="sig">Siguiente ›</button></span></div></div>`;
+ pinta(false);ligarPista();
+ $('#chk').onclick=()=>{const ok=orden.every((v,k)=>v===k);pinta(true);document.querySelectorAll('.ord').forEach((e,p)=>e.classList.add(+e.dataset.k===p?'ok':'bad'));
+  if(ok){const p=bien();$('#fb').className='fb ok';$('#fb').innerHTML='<b>✔ ¡Perfecto! +'+p+'</b> '+r.porque+PIE}else{mal();$('#fb').className='fb bad';$('#fb').innerHTML='<b>✖ Hay pasos fuera de lugar</b> (los marcados en dorado). El orden correcto es: '+r.items.map((x,k)=>(k+1)+'. '+x).join(' · ')+'. '+r.porque+PIE}
+  $('#chk').classList.add('hide');const s=$('#sig');s.classList.remove('hide');s.focus();s.onclick=sigRonda}}
+/* ---------- OPCIONES ---------- */
+function opciones(r){const it=sh(r.items);let i=0;
+ function uno(){const [txt,ans,why,pista]=it[i];
+  $('#zona').innerHTML=`<div class="card"><div class="ficha"><span class="ic">${r.icono||'?'}</span><div><div style="font-size:11.5px;font-weight:800;letter-spacing:1.2px;color:#8a5f00">${r.etiqueta||'PREGUNTA'} ${i+1} DE ${it.length}</div><div style="font-size:16.5px;line-height:1.55">${txt}</div></div></div>
+  <div class="ask">${r.pregunta}</div><div class="ops">${sh(r.opciones.map((o,k)=>k)).map(k=>`<button class="op" data-k="${k}">${r.opciones[k]}</button>`).join('')}</div>
+  <div class="fb" id="fb" role="status"></div><div class="row">${pistaBtn(pista)}<button class="btn" id="sig" disabled>Siguiente ›</button></div></div>`;
+  ligarPista();const bs=[...document.querySelectorAll('.op')];
+  bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.disabled=true);const k=+b.dataset.k,ok=k===ans;bs.find(x=>+x.dataset.k===ans).classList.add('ok');if(!ok)b.classList.add('bad');
+   if(ok){const p=bien();$('#fb').className='fb ok';$('#fb').innerHTML='<b>✔ ¡Correcto! +'+p+'</b> '+why+PIE}else{mal();$('#fb').className='fb bad';$('#fb').innerHTML='<b>✖ No es correcto.</b> La respuesta es <b>'+r.opciones[ans]+'</b>. '+why+PIE}
+   const s=$('#sig');s.disabled=false;s.focus();s.onclick=()=>{i++;if(i<it.length)uno();else sigRonda()}})}
+ uno()}
+/* ---------- FINAL ---------- */
+function fin(){$('#prog').style.width='100%';$('#juego').classList.add('hide');const f=$('#fin');f.classList.remove('hide');const p=aciertos/total;
+ const med=p>=.9?['🥇','¡Medalla de oro!','Dominas este tema. Ya estás listo para la actividad de la unidad.']:p>=.7?['🥈','¡Medalla de plata!','¡Muy bien! Repasa los temas indicados y vuelve a jugar para ganar el oro.']:['🥉','Medalla de bronce','Vas por buen camino. Revisa otra vez el contenido de la unidad y vuelve a intentarlo.'];
+ const rep=Object.keys(fallos);
+ f.innerHTML=`<div class="card centro"><div class="medalla">${med[0]}</div><h2 style="color:#1b4585;margin:8px 0 2px">${med[1]}</h2><div class="pts">${pts} pts</div>
+ <p><b>${aciertos}</b> de <b>${total}</b> aciertos · Mejor racha: <b>🔥 ${mejor}</b>${usadas?' · Pistas usadas: '+usadas:''}</p><p>${med[2]}</p>
+ ${rep.length?'<div class="rep"><b>📌 Te conviene repasar:</b><br>'+rep.map(x=>'• '+x).join('<br>')+'</div>':'<div class="rep">🌟 ¡No tuviste errores en ninguna ronda!</div>'}
+ <div class="row" style="justify-content:center"><button class="btn" id="otra">↺ Jugar de nuevo</button></div></div>`;
+ $('#otra').onclick=inicio;window.scrollTo(0,0);if(p>=.7)confeti()}
+function confeti(){const c=document.createElement('div');c.className='conf';const col=['#efb53f','#2459a8','#ef8a6a','#7f72d2','#4f9a62','#fbe3a6'];
+ for(let i=0;i<70;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=col[i%col.length];e.style.animationDelay=(Math.random()*.8)+'s';e.style.animationDuration=(2+Math.random()*1.5)+'s';c.appendChild(e)}
+ document.body.appendChild(c);setTimeout(()=>c.remove(),4200)}
+$('#go').onclick=inicio;
+
+</script></body></html>
